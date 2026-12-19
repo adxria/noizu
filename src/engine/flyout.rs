@@ -353,7 +353,7 @@ unsafe fn blit(hwnd: HWND, pm: &Pixmap, pos: Option<POINT>) {
         if !dib.is_null() && !bits.is_null() {
             // tiny-skia: premultiplied RGBA → GDI: premultiplied BGRA
             let dst = std::slice::from_raw_parts_mut(bits as *mut u8, (w_ * h_ * 4) as usize);
-            for (d, s) in dst.chunks_exact_mut(4).zip(pm.data().chunks_exact(4)) {
+            for (d, s) in dst.as_chunks_mut::<4>().0.iter_mut().zip(pm.data().as_chunks::<4>().0) {
                 d[0] = s[2];
                 d[1] = s[1];
                 d[2] = s[0];
